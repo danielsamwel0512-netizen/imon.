@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMON Marketplace — Built in Tanzania, For Tanzania</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D0F2B;
+    --tanzanite: #1B1F4A;
+    --violet: #7C3AED;
+    --violet-light: #A78BFA;
+    --gold: #F4A900;
+    --gold-light: #FFD166;
+    --offwhite: #F0EEFF;
+    --muted: rgba(240, 238, 255, 0.45);
+    --card-bg: rgba(28, 32, 74, 0.7);
+    --border: rgba(124, 58, 237, 0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--offwhite);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--violet-light);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    opacity: 0.6;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    backdrop-filter: blur(16px);
+    background: rgba(13, 15, 43, 0.7);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    display: flex; align-items: center; gap: 0.5rem;
+    text-decoration: none; color: var(--offwhite);
+  }
+  .logo-gem {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--violet) 0%, var(--gold) 100%);
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+    animation: gemPulse 3s ease-in-out infinite;
+  }
+  @keyframes gemPulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.4) drop-shadow(0 0 8px var(--violet)); }
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+    font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em;
+  }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--offwhite); }
+  .nav-cta {
+    background: var(--violet);
+    color: #fff; border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.875rem;
+    cursor: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .nav-cta:hover {
+    background: #6D28D9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.45);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 8rem 4rem 4rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 50%, rgba(124,58,237,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(244,169,0,0.1) 0%, transparent 60%),
+      var(--navy);
+  }
+  .grid-lines {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(124,58,237,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,58,237,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at center, black 30%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 680px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(244,169,0,0.35);
+    border-radius: 100px;
+    background: rgba(244,169,0,0.07);
+  }
+  .hero-eyebrow span { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; display: inline-block; animation: blink 1.4s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--violet-light) 0%, var(--gold-light) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.125rem; color: var(--muted);
+    line-height: 1.7; max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--violet);
+    color: #fff; border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 1rem;
+    cursor: none; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: all 0.2s;
+    box-shadow: 0 0 0 0 rgba(124,58,237,0.4);
+  }
+  .btn-primary:hover {
+    background: #6D28D9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(124,58,237,0.4);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--offwhite);
+    border: 1px solid var(--border);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 1rem;
+    cursor: none; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--violet-light);
+    background: rgba(124,58,237,0.08);
+  }
+
+  /* Floating crystal - signature element */
+  .hero-crystal {
+    position: absolute; right: 6%; top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    width: 360px; height: 360px;
+  }
+  .crystal-svg {
+    width: 100%; height: 100%;
+    animation: crystalFloat 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 40px rgba(124,58,237,0.5));
+  }
+  @keyframes crystalFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-18px) rotate(2deg); }
+    66% { transform: translateY(8px) rotate(-1.5deg); }
+  }
+
+  /* STATS */
+  .stats-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 4rem;
+    display: flex; justify-content: center; gap: 0;
+    background: rgba(28,32,74,0.4);
+    overflow: hidden;
+    position: relative;
+  }
+  .stat-item {
+    flex: 1; max-width: 220px;
+    text-align: center;
+    padding: 0 2rem;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--offwhite);
+    letter-spacing: -0.04em;
+    display: block;
+  }
+  .stat-num span { color: var(--gold); }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--muted);
+    margin-top: 0.25rem; display: block;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 4rem; }
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.15em; color: var(--violet-light);
+    margin-bottom: 1rem; display: block;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 700; letter-spacing: -0.03em;
+    line-height: 1.15; margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--muted); font-size: 1rem; line-height: 1.7;
+    max-width: 520px; font-weight: 300;
+  }
+
+  /* CATEGORIES */
+  .categories { background: var(--tanzanite); }
+  .categories-header { text-align: center; margin-bottom: 3.5rem; }
+  .categories-header .section-sub { margin: 0 auto; }
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .cat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    cursor: none; position: relative; overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    text-align: center;
+  }
+  .cat-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(124,58,237,0.12), transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .cat-card:hover { transform: translateY(-4px); border-color: var(--violet); box-shadow: 0 12px 40px rgba(124,58,237,0.2); }
+  .cat-card:hover::before { opacity: 1; }
+  .cat-icon {
+    font-size: 2.5rem; display: block; margin-bottom: 1rem;
+    transition: transform 0.3s;
+  }
+  .cat-card:hover .cat-icon { transform: scale(1.15); }
+  .cat-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 1rem; margin-bottom: 0.35rem;
+  }
+  .cat-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  /* FEATURED PRODUCTS */
+  .products-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .filter-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .pill {
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem; font-family: 'Space Grotesk', sans-serif; font-weight: 500;
+    cursor: none; border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .pill.active, .pill:hover {
+    background: var(--violet); color: #fff; border-color: var(--violet);
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    max-width: 1100px;
+  }
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: none; position: relative;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(124,58,237,0.25);
+    border-color: var(--violet-light);
+  }
+  .product-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .product-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(13,15,43,0.6) 100%);
+  }
+  .product-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px; z-index: 2;
+    background: var(--gold); color: var(--navy);
+    font-weight: 500;
+  }
+  .product-body { padding: 1.25rem; }
+  .product-seller {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--violet-light);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 0.4rem; display: block;
+  }
+  .product-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 1rem;
+  }
+  .product-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--gold);
+  }
+  .product-price small {
+    font-size: 0.75rem; color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    display: block; font-weight: 400;
+  }
+  .add-btn {
+    width: 38px; height: 38px;
+    background: var(--violet);
+    border: none; border-radius: 8px;
+    cursor: none; color: #fff;
+    font-size: 1.2rem; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .add-btn:hover { background: #6D28D9; transform: scale(1.1); }
+  .stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 0.4rem; }
+
+  /* HOW IT WORKS */
+  .how { background: linear-gradient(180deg, var(--navy) 0%, var(--tanzanite) 100%); }
+  .how-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1100px;
+  }
+  .how-steps { display: flex; flex-direction: column; gap: 2rem; }
+  .how-step {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    opacity: 0.5; transition: opacity 0.3s;
+    cursor: none;
+    padding: 1.25rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+  }
+  .how-step:hover, .how-step.active {
+    opacity: 1;
+    background: var(--card-bg);
+    border-color: var(--border);
+  }
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; font-weight: 500;
+    color: var(--violet-light);
+    letter-spacing: 0.1em;
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.3);
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; margin-bottom: 0.35rem;
+  }
+  .step-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+  .how-visual {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    height: 480px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .how-visual::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.3) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:0.6} 50%{transform:scale(1.2);opacity:1} }
+  .phone-mock {
+    width: 200px; height: 380px;
+    background: #0A0C22;
+    border-radius: 28px;
+    border: 2px solid rgba(124,58,237,0.5);
+    position: relative; z-index: 1;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(124,58,237,0.3), inset 0 0 30px rgba(124,58,237,0.05);
+    padding: 1rem 0.75rem;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .mock-bar {
+    height: 8px; border-radius: 4px;
+    background: rgba(124,58,237,0.3);
+    animation: shimmer 2s ease-in-out infinite;
+  }
+  .mock-bar.wide { width: 80%; }
+  .mock-bar.med { width: 55%; }
+  .mock-bar.short { width: 35%; }
+  .mock-bar.gold { background: rgba(244,169,0,0.4); }
+  .mock-card {
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 10px;
+    padding: 0.6rem; font-size: 1.2rem; text-align: center;
+  }
+  @keyframes shimmer { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+  /* TESTIMONIAL */
+  .testimonials { text-align: center; background: var(--navy); }
+  .testimonials .section-sub { margin: 0 auto 3rem; }
+  .testimonial-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem; max-width: 1000px; margin: 0 auto;
+  }
+  .testimonial-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    text-align: left;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .testimonial-card:hover { transform: translateY(-4px); border-color: var(--violet); }
+  .testimonial-card p {
+    font-size: 0.9rem; line-height: 1.7; color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+  .testimonial-card p::before { content: '"'; color: var(--violet-light); font-size: 1.5rem; font-family: 'Space Grotesk', sans-serif; line-height: 0.5; }
+  .t-author { display: flex; align-items: center; gap: 0.75rem; }
+  .t-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .t-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.875rem; }
+  .t-role { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--violet-light); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* CTA BANNER */
+  .cta-banner {
+    margin: 0 4rem 6rem;
+    background: linear-gradient(135deg, rgba(124,58,237,0.25) 0%, rgba(244,169,0,0.1) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .cta-banner h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700; letter-spacing: -0.03em;
+    margin-bottom: 1rem; position: relative;
+  }
+  .cta-banner p { color: var(--muted); margin-bottom: 2rem; position: relative; }
+  .cta-banner .btn-primary { margin: 0 auto; position: relative; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.25rem;
+    letter-spacing: -0.03em;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.8rem; color: var(--muted); text-decoration: none;
+    font-family: 'DM Mono', monospace; letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--violet-light); }
+  .footer-copy {
+    font-size: 0.75rem; color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* PRODUCT img backgrounds */
+  .bg-1 { background: linear-gradient(135deg, #1a1240 0%, #2d1b69 100%); }
+  .bg-2 { background: linear-gradient(135deg, #12261a 0%, #1a4a2e 100%); }
+  .bg-3 { background: linear-gradient(135deg, #261212 0%, #4a1a1a 100%); }
+  .bg-4 { background: linear-gradient(135deg, #1a1a26 0%, #2a2040 100%); }
+  .bg-5 { background: linear-gradient(135deg, #1a1226 0%, #301040 100%); }
+  .bg-6 { background: linear-gradient(135deg, #1a1a12 0%, #3a3a1a 100%); }
+
+  /* Toast notification */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--violet);
+    color: #fff; padding: 1rem 1.5rem;
+    border-radius: 10px; font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 0.875rem;
+    z-index: 999; transform: translateY(100px); opacity: 0;
+    transition: all 0.3s; max-width: 280px;
+    box-shadow: 0 8px 30px rgba(124,58,237,0.4);
+  }
+  .toast.show { transform: none; opacity: 1; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-crystal { display: none; }
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .how-inner { grid-template-columns: 1fr; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.5rem; }
+    .stats-strip { padding: 2rem 1rem; flex-wrap: wrap; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 1rem; }
+    .stat-item:last-child { border-bottom: none; }
+    .cta-banner { margin: 0 1.5rem 4rem; padding: 2.5rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; }
+    .footer-links { display: none; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-gem"></div>
+    IMON
+  </a>
+  <ul class="nav-links">
+    <li><a href="#categories">Shop</a></li>
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="#sell">Sell</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showToast('🎉 Coming soon — join the waitlist!')">Join Beta</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-content reveal">
+    <div class="hero-eyebrow">
+      <span></span>
+      Tanzania's Student Marketplace
+    </div>
+    <h1>Buy. Sell.<br><em>Build something</em><br>real.</h1>
+    <p class="hero-sub">IMON connects students, creators, and entrepreneurs across Tanzania — a marketplace as rare and bold as tanzanite itself.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Products →</a>
+      <a href="#how" class="btn-secondary">How it works</a>
+    </div>
+  </div>
+
+  <!-- Crystal SVG — signature element -->
+  <div class="hero-crystal">
+    <svg class="crystal-svg" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#A78BFA"/>
+          <stop offset="100%" stop-color="#7C3AED"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7C3AED"/>
+          <stop offset="100%" stop-color="#1B1F4A"/>
+        </linearGradient>
+        <linearGradient id="g3" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F4A900" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#A78BFA"/>
+        </linearGradient>
+        <linearGradient id="g4" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#5B21B6"/>
+          <stop offset="100%" stop-color="#1B1F4A"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="8" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Main gem body -->
+      <polygon points="180,30 310,130 270,290 90,290 50,130" fill="url(#g1)" opacity="0.9" filter="url(#glow)"/>
+      <polygon points="180,30 310,130 270,290 90,290 50,130" fill="none" stroke="rgba(167,139,250,0.6)" stroke-width="1.5"/>
+      <!-- Facets -->
+      <polygon points="180,30 310,130 180,180" fill="url(#g2)" opacity="0.7"/>
+      <polygon points="180,30 50,130 180,180" fill="url(#g4)" opacity="0.8"/>
+      <polygon points="50,130 90,290 180,180" fill="url(#g2)" opacity="0.6"/>
+      <polygon points="310,130 270,290 180,180" fill="url(#g3)" opacity="0.5"/>
+      <polygon points="90,290 270,290 180,180" fill="url(#g1)" opacity="0.4"/>
+      <!-- Inner highlight -->
+      <polygon points="180,60 260,130 180,160 100,130" fill="rgba(255,255,255,0.08)"/>
+      <!-- Gold accent flash -->
+      <line x1="180" y1="30" x2="310" y2="130" stroke="rgba(244,169,0,0.3)" stroke-width="1"/>
+      <circle cx="180" cy="30" r="5" fill="var(--gold)" opacity="0.8"/>
+      <circle cx="310" cy="130" r="4" fill="var(--violet-light)" opacity="0.6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip reveal">
+  <div class="stat-item">
+    <span class="stat-num" data-target="1200">0<span>+</span></span>
+    <span class="stat-label">Student Sellers</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="4800">0<span>+</span></span>
+    <span class="stat-label">Products Listed</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="8">0<span> univ.</span></span>
+    <span class="stat-label">Universities Reached</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="98">0<span>%</span></span>
+    <span class="stat-label">Buyer Satisfaction</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="categories-header reveal">
+    <span class="section-eyebrow">Browse</span>
+    <h2 class="section-title">Shop by Category</h2>
+    <p class="section-sub">From handmade crafts to tech gadgets — everything students need, made by students who get it.</p>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card reveal" onclick="showToast('Browsing Fashion & Apparel...')">
+      <span class="cat-icon">👕</span>
+      <div class="cat-name">Fashion & Apparel</div>
+      <div class="cat-count">340+ items</div>
+    </div>
+    <div class="cat-card reveal" onclick="showToast('Browsing Tech & Gadgets...')">
+      <span class="cat-icon">📱</span>
+      <div class="cat-name">Tech & Gadgets</div>
+      <div class="cat-count">210+ items</div>
+    </div>
+    <div class="cat-card reveal" onclick="showToast('Browsing Handmade & Art...')">
+      <span class="cat-icon">🎨</span>
+      <div class="cat-name">Handmade & Art</div>
+      <div class="cat-count">480+ items</div>
+    </div>
+    <div class="cat-card reveal" onclick="showToast('Browsing Food & Snacks...')">
+      <span class="cat-icon">🍱</span>
+      <div class="cat-name">Food & Snacks</div>
+      <div class="cat-count">180+ items</div>
+    </div>
+    <div class="cat-card reveal" onclick="showToast('Browsing Books & Notes...')">
+      <span class="cat-icon">📚</span>
+      <div class="cat-name">Books & Notes</div>
+      <div class="cat-count">620+ items</div>
+    </div>
+    <div class="cat-card reveal" onclick="showToast('Browsing Services...')">
+      <span class="cat-icon">⚡</span>
+      <div class="cat-name">Services</div>
+      <div class="cat-count">90+ listings</div>
+    </div>
+    <div class="cat-card reveal" onclick="showToast('Browsing Beauty & Health...')">
+      <span class="cat-icon">✨</span>
+      <div class="cat-name">Beauty & Health</div>
+      <div class="cat-count">260+ items</div>
+    </div>
+    <div class="cat-card reveal" onclick="showToast('Browsing Merch & Brands...')">
+      <span class="cat-icon">🏷️</span>
+      <div class="cat-name">Merch & Brands</div>
+      <div class="cat-count">150+ items</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section id="products">
+  <div class="products-header reveal">
+    <div>
+      <span class="section-eyebrow">Featured</span>
+      <h2 class="section-title">Trending Now</h2>
+    </div>
+    <div class="filter-pills">
+      <button class="pill active">All</button>
+      <button class="pill">New Arrivals</button>
+      <button class="pill">Top Sellers</button>
+      <button class="pill">Under TZS 5K</button>
+    </div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-img bg-1"><span>👕</span><div class="product-badge">HOT</div></div>
+      <div class="product-body">
+        <span class="product-seller">Seed Style Co.</span>
+        <div class="stars">★★★★★</div>
+        <div class="product-name">IMON Classic Tee — Tanzanite Edition</div>
+        <div class="product-footer">
+          <div class="product-price">TZS 18,500 <small>+ delivery</small></div>
+          <button class="add-btn" onclick="showToast('Added to cart! 🛒')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img bg-2"><span>🌿</span><div class="product-badge">ORGANIC</div></div>
+      <div class="product-body">
+        <span class="product-seller">VESOW Farm</span>
+        <div class="stars">★★★★★</div>
+        <div class="product-name">Fresh Organic Vegetables — Weekly Bundle</div>
+        <div class="product-footer">
+          <div class="product-price">TZS 12,000 <small>per bundle</small></div>
+          <button class="add-btn" onclick="showToast('Added to cart! 🛒')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img bg-3"><span>🎨</span><div class="product-badge">ART</div></div>
+      <div class="product-body">
+        <span class="product-seller">Daniel K. Studio</span>
+        <div class="stars">★★★★☆</div>
+        <div class="product-name">Original Mural Print — A3 Giclee</div>
+        <div class="product-footer">
+          <div class="product-price">TZS 35,000 <small>limited</small></div>
+          <button class="add-btn" onclick="showToast('Added to cart! 🛒')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img bg-4"><span>📖</span></div>
+      <div class="product-body">
+        <span class="product-seller">UniNotes TZ</span>
+        <div class="stars">★★★★★</div>
+        <div class="product-name">Entrepreneurship Notes — Diploma Level</div>
+        <div class="product-footer">
+          <div class="product-price">TZS 5,000 <small>digital PDF</small></div>
+          <button class="add-btn" onclick="showToast('Added to cart! 🛒')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img bg-5"><span>💻</span><div class="product-badge">SERVICE</div></div>
+      <div class="product-body">
+        <span class="product-seller">Imon Technology</span>
+        <div class="stars">★★★★★</div>
+        <div class="product-name">Website Design for SMEs — Starter Package</div>
+        <div class="product-footer">
+          <div class="product-price">TZS 150,000 <small>one-time</small></div>
+          <button class="add-btn" onclick="showToast('Added to cart! 🛒')">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img bg-6"><span>🍯</span><div class="product-badge">NEW</div></div>
+      <div class="product-body">
+        <span class="product-seller">VESOW Honey</span>
+        <div class="stars">★★★★☆</div>
+        <div class="product-name">Pure Mbeya Highland Honey — 500g</div>
+        <div class="product-footer">
+          <div class="product-price">TZS 22,000 <small>free delivery</small></div>
+          <button class="add-btn" onclick="showToast('Added to cart! 🛒')">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div>
+      <span class="section-eyebrow">Simple Process</span>
+      <h2 class="section-title" style="margin-bottom:0.5rem;">How IMON works</h2>
+      <p class="section-sub" style="margin-bottom:2.5rem;">Three steps from idea to income. No gatekeepers.</p>
+      <div class="how-steps">
+        <div class="how-step active">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Create your store</div>
+            <p class="step-desc">Sign up with your student ID, list your products or services in minutes. It's free.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Reach your campus</div>
+            <p class="step-desc">Your store is visible to students at your university and beyond across Tanzania.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Earn & grow</div>
+            <p class="step-desc">Get paid securely via M-Pesa or bank transfer. Track your sales and grow your brand.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="how-visual reveal">
+      <div class="phone-mock">
+        <div class="mock-bar wide" style="height:12px;border-radius:6px;background:rgba(244,169,0,0.5)"></div>
+        <div class="mock-bar med"></div>
+        <div class="mock-card">👕</div>
+        <div class="mock-bar wide"></div>
+        <div class="mock-bar short gold"></div>
+        <div class="mock-card" style="font-size:0.75rem;text-align:left;padding:0.75rem;">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.8rem;margin-bottom:0.3rem;color:#F0EEFF">IMON Classic Tee</div>
+          <div style="color:var(--gold);font-family:'DM Mono',monospace;font-size:0.65rem">TZS 18,500</div>
+          <div style="margin-top:0.5rem;background:var(--violet);border-radius:5px;padding:0.3rem 0.5rem;color:white;font-size:0.65rem;text-align:center;font-family:'Space Grotesk',sans-serif">Add to Cart</div>
+        </div>
+        <div class="mock-bar wide"></div>
+        <div class="mock-bar med gold"></div>
+        <div class="mock-bar short"></div>
+        <div class="mock-bar wide" style="opacity:0.4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <span class="section-eyebrow reveal" style="display:block">Community</span>
+  <h2 class="section-title reveal">Students love IMON</h2>
+  <p class="section-sub reveal">Real voices. Real results. From Mbeya to Dar es Salaam.</p>
+  <div class="testimonial-grid">
+    <div class="testimonial-card reveal">
+      <p>I sold my first batch of handmade bags within 3 days of listing. IMON made me a real entrepreneur, not just a student.</p>
+      <div class="t-author">
+        <div class="t-avatar" style="background:rgba(124,58,237,0.2)">👩🏾</div>
+        <div>
+          <div class="t-name">Amina J.</div>
+          <div class="t-role">CUoM · Fashion Design</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <p>As a buyer, I found affordable study materials from senior students. Saved me thousands every semester. This platform gets us.</p>
+      <div class="t-author">
+        <div class="t-avatar" style="background:rgba(244,169,0,0.15)">👨🏾</div>
+        <div>
+          <div class="t-name">Brian M.</div>
+          <div class="t-role">UDSM · Business Admin</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <p>I turned my web design hobby into a side business. My first client came directly from my IMON profile. Game changer.</p>
+      <div class="t-author">
+        <div class="t-avatar" style="background:rgba(124,58,237,0.15)">👩🏾</div>
+        <div>
+          <div class="t-name">Grace N.</div>
+          <div class="t-role">MUST · Computer Science</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner reveal" id="sell">
+  <h2>Ready to open your store?</h2>
+  <p>Join Tanzania's boldest student marketplace. It's free to start — always.</p>
+  <button class="btn-primary" onclick="showToast('🚀 Beta launching soon — you\'re on the list!')">Start Selling Today →</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="logo-gem" style="width:22px;height:22px"></div>
+    IMON Marketplace
+  </div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Imon Technology, Tanzania</div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12; ry += (my - ry) *.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Hover effects on cursor
+  document.querySelectorAll('a, button, .cat-card, .product-card, .how-step, .pill').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px'; cursor.style.height = '20px';
+      ring.style.width = '60px'; ring.style.height = '60px';
+      ring.style.borderColor = 'var(--gold)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      ring.style.width = '40px'; ring.style.height = '40px';
+      ring.style.borderColor = 'var(--violet-light)';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Stat counter animation
+  function animateCount(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.querySelector('span').textContent;
+    let count = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      count = Math.min(count + step, target);
+      el.childNodes[0].textContent = count.toLocaleString();
+      if (count >= target) clearInterval(timer);
+    }, 20);
+  }
+  const statsObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('[data-target]').forEach(animateCount);
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  statsObserver.observe(document.querySelector('.stats-strip'));
+
+  // Filter pills
+  document.querySelectorAll('.pill').forEach(p => {
+    p.addEventListener('click', function() {
+      document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // How steps
+  document.querySelectorAll('.how-step').forEach(step => {
+    step.addEventListener('mouseenter', () => {
+      document.querySelectorAll('.how-step').forEach(s => s.classList.remove('active'));
+      step.classList.add('active');
+    });
+  });
+
+  // Toast
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // Crystal parallax
+  const crystal = document.querySelector('.hero-crystal');
+  if (crystal) {
+    document.addEventListener('mousemove', e => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 18;
+      const y = (e.clientY / window.innerHeight - 0.5) * 12;
+      crystal.style.transform = `translateY(-50%) translate(${x}px, ${y}px)`;
+    });
+  }
+
+  // Grid line parallax
+  const grid = document.querySelector('.grid-lines');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (grid) grid.style.transform = `translateY(${y * 0.3}px)`;
+  });
+</script>
+</body>
+</html>
