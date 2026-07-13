@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Imon Marketplace</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">IMON</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="products.html" class="nav-link active">Products</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1>Our Products</h1>
+        <p>Discover our premium marketplace offerings</p>
+    </header>
+
+    <!-- Category Filters -->
+    <section class="filter-section">
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All Products</button>
+            <button class="filter-btn" data-filter="tech">Tech Accessories</button>
+            <button class="filter-btn" data-filter="fashion">Fashion</button>
+            <button class="filter-btn" data-filter="digital">Digital Services</button>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+        <div class="product-grid" id="products-grid">
+            <!-- Tech Products -->
+            <div class="product-card" data-category="tech">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop" alt="Wireless Earbuds">
+                    <span class="badge">New</span>
+                </div>
+                <div class="product-info">
+                    <h3>Premium Wireless Earbuds</h3>
+                    <p class="category-tag">Tech Accessories</p>
+                    <p class="description">High-fidelity audio with noise cancellation and 30-hour battery life</p>
+                    <div class="product-footer">
+                        <span class="price">$299</span>
+                        <button class="btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tech">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop" alt="Smartwatch">
+                    <span class="badge">Bestseller</span>
+                </div>
+                <div class="product-info">
+                    <h3>Advanced Smartwatch</h3>
+                    <p class="category-tag">Tech Accessories</p>
+                    <p class="description">AMOLED display, fitness tracking, and heart rate monitoring</p>
+                    <div class="product-footer">
+                        <span class="price">$399</span>
+                        <button class="btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tech">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&h=300&fit=crop" alt="Laptop">
+                    <span class="badge">Premium</span>
+                </div>
+                <div class="product-info">
+                    <h3>Ultrabook Pro Laptop</h3>
+                    <p class="category-tag">Tech Accessories</p>
+                    <p class="description">16GB RAM, 512GB SSD, Intel Core i7 processor for power users</p>
+                    <div class="product-footer">
+                        <span class="price">$1,299</span>
+                        <button class="btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tech">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=300&h=300&fit=crop" alt="Phone">
+                </div>
+                <div class="product-info">
+                    <h3>Flagship Smartphone</h3>
+                    <p class="category-tag">Tech Accessories</p>
+                    <p class="description">5G enabled, 108MP camera, 120Hz display with premium design</p>
+                    <div class="product-footer">
+                        <span class="price">$999</span>
+                        <button class="btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fashion Products -->
+            <div class="product-card" data-category="fashion">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1595777707802-41d339d29170?w=300&h=300&fit=crop" alt="Designer Handbag">
+                    <span class="badge">Luxury</span>
+                </div>
+                <div class="product-info">
+                    <h3>Designer Handbag Collection</h3>
+                    <p class="category-tag">Fashion</p>
+                    <p class="description">Italian leather, luxury craftsmanship, timeless elegance</p>
+                    <div class="product-footer">
+                        <span class="price">$599</span>
+                        <button class="btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fashion">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1542272604-787c62d465d1?w=300&h=300&fit=crop" alt="Premium Sneakers">
+                    <span class="badge">New</span>
+                </div>
+                <div class="product-info">
+                    <h3>Limited Edition Sneakers</h3>
+                    <p class="category-tag">Fashion</p>
+                    <p class="description">Exclusive collaboration with premium brands, premium materials</p>
+                    <div class="product-footer">
+                        <span class="price">$349</span>
+                        <button class="btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fashion">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=300&h=300&fit=crop" alt="Watch">
+                    <span class="badge">Bestseller</span>
+                </div>
+                <div class="product-info">
+                    <h3>Luxury Timepiece</h3>
+                    <p class="category-tag">Fashion</p>
+                    <p class="description">Swiss movement, sapphire crystal, water-resistant design</p>
+                    <div class="product-footer">
+                        <span class="price">$1,499</span>
+                        <button class="btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="fashion">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=300&fit=crop" alt="Sunglasses">
+                </div>
+                <div class="product-info">
+                    <h3>Designer Sunglasses</h3>
+                    <p class="category-tag">Fashion</p>
+                    <p class="description">UV protection, premium materials, iconic style</p>
+                    <div class="product-footer">
+                        <span class="price">$399</span>
+                        <button class="btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Digital Services -->
+            <div class="product-card" data-category="digital">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=300&h=300&fit=crop" alt="Digital Wallet">
+                    <span class="badge">Featured</span>
+                </div>
+                <div class="product-info">
+                    <h3>Digital Wallet Pro</h3>
+                    <p class="category-tag">Digital Services</p>
+                    <p class="description">Secure payment, multi-currency support, instant transfers</p>
+                    <div class="product-footer">
+                        <span class="price">Free</span>
+                        <button class="btn-sm">Get Started</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="digital">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300&h=300&fit=crop" alt="Digital Banking">
+                    <span class="badge">Featured</span>
+                </div>
+                <div class="product-info">
+                    <h3>Digital Banking Suite</h3>
+                    <p class="category-tag">Digital Services</p>
+                    <p class="description">Full banking features, investment tools, savings accounts</p>
+                    <div class="product-footer">
+                        <span class="price">Free</span>
+                        <button class="btn-sm">Get Started</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="digital">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1551631440-6c7b04e11a4a?w=300&h=300&fit=crop" alt="Investment Platform">
+                </div>
+                <div class="product-info">
+                    <h3>Investment Platform</h3>
+                    <p class="category-tag">Digital Services</p>
+                    <p class="description">Stock trading, crypto, and portfolio management tools</p>
+                    <div class="product-footer">
+                        <span class="price">Free</span>
+                        <button class="btn-sm">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Upgrade Your Lifestyle?</h2>
+            <p>Join thousands of satisfied customers enjoying premium products and services</p>
+            <a href="contact.html" class="btn btn-gold">Explore More</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Imon</h4>
+                <p>Leading consumer tech and digital marketplace startup providing premium products and financial solutions.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#facebook">Facebook</a></li>
+                    <li><a href="#twitter">Twitter</a></li>
+                    <li><a href="#instagram">Instagram</a></li>
+                    <li><a href="#linkedin">LinkedIn</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#security">Security</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Imon Technology. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
