@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imon - Premium Marketplace & Digital Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">IMON</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to the Future of Marketplace</h1>
+            <p class="hero-subtitle">Premium tech accessories, fashion, digital payments, and banking solutions in one elegant platform</p>
+            <div class="hero-buttons">
+                <a href="products.html" class="btn btn-primary">Explore Products</a>
+                <a href="contact.html" class="btn btn-secondary">Get Started</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=500&fit=crop" alt="Premium marketplace platform">
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-header">
+            <h2>Why Choose Imon?</h2>
+            <p>Revolutionizing how you shop and manage finances</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&h=100&fit=crop" alt="Premium Quality">
+                </div>
+                <h3>Premium Quality</h3>
+                <p>Curated selection of high-end tech and fashion products from trusted brands worldwide</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=100&h=100&fit=crop" alt="Secure Payments">
+                </div>
+                <h3>Secure Payments</h3>
+                <p>Bank-grade encryption and digital wallet integration for safe, seamless transactions</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=100&h=100&fit=crop" alt="Fast Delivery">
+                </div>
+                <h3>Fast Delivery</h3>
+                <p>Express shipping with real-time tracking across all regions</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=100&h=100&fit=crop" alt="24/7 Support">
+                </div>
+                <h3>24/7 Support</h3>
+                <p>Round-the-clock customer service to assist with all your needs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Preview Section -->
+    <section class="products-preview">
+        <div class="section-header">
+            <h2>Our Product Categories</h2>
+            <p>Discover our diverse marketplace offerings</p>
+        </div>
+        <div class="products-showcase">
+            <div class="product-category">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop" alt="Tech Accessories">
+                <h3>Tech Accessories</h3>
+                <p>Premium smartphones, laptops, and gadgets</p>
+            </div>
+            <div class="product-category">
+                <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=300&h=300&fit=crop" alt="Fashion">
+                <h3>Fashion</h3>
+                <p>Luxury clothing, shoes, and accessories</p>
+            </div>
+            <div class="product-category">
+                <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=300&h=300&fit=crop" alt="Digital Wallet">
+                <h3>Digital Wallet</h3>
+                <p>Secure payment solutions for modern users</p>
+            </div>
+            <div class="product-category">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300&h=300&fit=crop" alt="Digital Banking">
+                <h3>Digital Banking</h3>
+                <p>Full-featured banking at your fingertips</p>
+            </div>
+        </div>
+        <div class="section-cta">
+            <a href="products.html" class="btn btn-primary">View All Products</a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Join Millions of Happy Users</h2>
+            <p>Experience the next generation of shopping and digital finance</p>
+            <a href="contact.html" class="btn btn-gold">Start Your Journey</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Imon</h4>
+                <p>Leading consumer tech and digital marketplace startup providing premium products and financial solutions.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#facebook">Facebook</a></li>
+                    <li><a href="#twitter">Twitter</a></li>
+                    <li><a href="#instagram">Instagram</a></li>
+                    <li><a href="#linkedin">LinkedIn</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#security">Security</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Imon Technology. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
